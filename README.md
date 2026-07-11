@@ -1,18 +1,28 @@
-# 0xAINet Bridge App
+# 0xAINet Bridge
 
-Cross-chain token bridge frontend — React 18 + wagmi v2 + viem v2 + Vite 5.
+Cross-chain token bridge — Fork Wormhole Token Bridge + ECDSA multisig relayer.
 
 ## Deployments
-| Chain | Bridge | Verifier |
-|-------|--------|----------|
-| Sepolia | `0xc5Eb4513A1F8356dB41fD5124FC6297a753a7b20` | `0x5d7a742F8002C86e2bc934Fd98536AdB50b8b43E` |
-| OxaChain L1 (19505) | `0xd43EbaAfd6Abc0370d41AE40E2A4D32F0385013c` | `0x8A6B4bB4474Feb9c6c7379b7e81c797e25F67b` |
+| Chain | Chain ID | Bridge | Verifier |
+|-------|----------|--------|----------|
+| Sepolia | 11155111 | `0xc5Eb...7b20` | `0x5d7a...b43E` |
+| OxaChain L1 | 19505 | `0xd43E...013c` | `0x8A6B...F67b` |
+
+## URLs
+- **Landing Page**: http://43.156.50.6/bitbyte-v4/bridge-app/
+- **Bridge App**: http://43.156.50.6/bitbyte-v4/bridge-app/app/
+
+## Two Bridge Modes
+| Mode | Name | When | Flow |
+|------|------|------|------|
+| 1 | Attest + Mint Wrapped | Dest chain has no token | attestToken → createWrapped → mint |
+| 2 | Native Lock/Unlock | Both chains have same token | lock on source → unlock on dest |
 
 ## Tokens
-| Token | Sepolia | OxaChain L1 |
-|-------|---------|-------------|
-| TUSDT | `0x87de450b5e725e76369f19791902BdAFcB3Ee9E4` | `0xE2A72afd24725e9d1A20A3584Ad7aA92558040c8` |
-| TUSDC | `0x2ee794b36E8ED29D3D3c0dA67B7D783F17CDb443` | `0xCc4E7e4418dd97eB1e675EdDcDaF3e03eF3d23` |
+| Symbol | Sepolia | L1 (19505) |
+|--------|---------|------------|
+| TUSDT (9d) | `0x87de...e9E4` | `0xE2A7...40c8` |
+| TUSDC (8d) | `0x2ee7...b443` | `0xCc4E...3d23` |
 
 ## Dev
 ```bash
@@ -21,13 +31,13 @@ pnpm dev       # http://localhost:5173
 pnpm build     # → dist/
 ```
 
-## Frontend
-- URL: http://43.156.50.6/bitbyte-v4/bridge-app/
-- Stack: React 18 + wagmi v2 + viem v2 + Vite 5
-- Features: Connect (injected), Approve, TransferTokens, Live chain events, TX history
+## Stack
+- React 18 + wagmi v2 + viem v2 + Vite 5
+- Injected wallet (MetaMask)
+- wagmi watchContractEvent for live chain monitoring
 
 ## Docs
-- `docs/0xAINET_BRIDGE_PROPOSAL.md` — Complete bridge project proposal
-- `docs/BRIDGE_RESEARCH.md` — Competitor analysis
-- `docs/BRIDGE_UX_RESEARCH.md` — UX research & strategies
-- `docs/BRIDGE_DESIGN_SYSTEM.md` — Design system
+- `docs/0xAINET_BRIDGE_PROPOSAL.md` — Complete project proposal
+- `docs/BRIDGE_RESEARCH.md` — Competitor analysis (4 bridges)
+- `docs/BRIDGE_UX_RESEARCH.md` — 29/37 UX strategies adopted
+- `docs/BRIDGE_DESIGN_SYSTEM.md` — Interstellar Orange design system
